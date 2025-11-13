@@ -1504,10 +1504,14 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { CourseProvider } from "./context/CourseContext";
 import { QuizProvider } from "./context/QuizContext";
 import "./styles/animations.css";
+import { FeedbackProvider } from "./context/FeedbackContext";
+import ReportPage from "./pages/ReportPage";
+import LearningPathway from "./pages/LearningPathway";
 
 // Core Layout Components
 import Sidebar from "./components/Sidebar";
 import LoginForm from "./components/LoginForm";
+import FeedbackPage from "./pages/FeedbackPage.jsx";
 
 // Dashboard Pages
 import StudentDashboard from "./pages/Dashboard/StudentDashboard";
@@ -1548,6 +1552,9 @@ const AppContent = ({ setCurrentPage, currentPage }) => {
               {currentPage === "quiz" && <QuizPage />}
               {currentPage === "leaderboard" && <LeaderboardPage />}
               {currentPage === "forum" && <DiscussionForumPage />}
+              {currentPage === "pathway" && <LearningPathway />}
+              {currentPage === "feedback" && <FeedbackPage />}
+
             </>
           ) : (
             /* Teacher Views */
@@ -1562,6 +1569,8 @@ const AppContent = ({ setCurrentPage, currentPage }) => {
   {currentPage === "analytics" && (
     <TeacherDashboard onNavigate={setCurrentPage} />
   )}
+  {currentPage === "reports" && <ReportPage />}
+
 </>
           )}
         </div>
@@ -1582,10 +1591,12 @@ function App() {
     <AuthProvider>
       <CourseProvider>
            <QuizProvider>
+             <FeedbackProvider>  
         <AppContent
           currentPage={currentPage}
           setCurrentPage={setCurrentPage}
         />
+         </FeedbackProvider>  
         </QuizProvider>
       </CourseProvider>
     </AuthProvider>

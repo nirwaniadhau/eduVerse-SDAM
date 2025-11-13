@@ -9,33 +9,49 @@ import {
   BarChart3,
   LogOut,
   HelpCircle,
+  FileDown,
+  Sparkles,
 } from "lucide-react";
+
 import { useAuth } from "../context/AuthContext";
-import ChatSupport from "./ChatSupport"; // ✅ Import ChatSupport component
+import ChatSupport from "./ChatSupport";
 
-/**
- * Sidebar - styled like original App.js
- */
-const navTemplate = [
-  { id: "dashboard", label: "Dashboard", icon: Home },
-  { id: "courses", label: "Courses", icon: BookOpen },
-  { id: "quiz", label: "Quiz", icon: Target },
-  { id: "leaderboard", label: "Leaderboard", icon: Medal },
-  { id: "forum", label: "Forum", icon: MessageSquare },
-];
-
-const Sidebar = ({ currentPage, setCurrentPage, extraTeacher }) => {
+const Sidebar = ({ currentPage, setCurrentPage }) => {
   const { currentUser } = useAuth();
-  const [showChat, setShowChat] = useState(false); // ✅ Added for toggling chat support
+  const [showChat, setShowChat] = useState(false);
 
-  const navItems =
-    currentUser?.role === "teacher"
-      ? [...navTemplate, { id: "analytics", label: "Analytics", icon: BarChart3 }]
-      : navTemplate;
+  // -------------------------------------
+  // ⭐ STUDENT NAVIGATION
+  // -------------------------------------
+  const studentNav = [
+    { id: "dashboard", label: "Dashboard", icon: Home },
+    { id: "courses", label: "Courses", icon: BookOpen },
+    { id: "quiz", label: "Quiz", icon: Target },
+    { id: "leaderboard", label: "Leaderboard", icon: Medal },
+    { id: "forum", label: "Forum", icon: MessageSquare },
+    { id: "feedback", label: "Feedback", icon: MessageSquare },
+    { id: "pathway", label: "Learning Pathway", icon: Sparkles }, // ⭐ NEW TAB FOR STUDENTS
+  ];
+
+  // -------------------------------------
+  // ⭐ TEACHER NAVIGATION
+  // -------------------------------------
+  const teacherNav = [
+    { id: "dashboard", label: "Dashboard", icon: Home },
+    { id: "courses", label: "Courses", icon: BookOpen },
+    { id: "quiz", label: "Quiz", icon: Target },
+    { id: "leaderboard", label: "Leaderboard", icon: Medal },
+    { id: "forum", label: "Forum", icon: MessageSquare },
+    { id: "analytics", label: "Analytics", icon: BarChart3 },
+    { id: "reports", label: "Reports", icon: FileDown }, // ⭐ NEW TEACHER REPORT TAB
+  ];
+
+  const navItems = currentUser?.role === "teacher" ? teacherNav : studentNav;
 
   return (
     <div className="w-64 bg-gradient-to-b from-purple-700 to-blue-700 text-white p-6 flex flex-col min-h-screen relative">
-      {/* Top Section */}
+
+      {/* ---------- LOGO ---------- */}
       <div className="flex items-center gap-3 mb-8">
         <div className="bg-white p-2 rounded-xl shadow-sm">
           <BookOpen className="w-7 h-7 text-purple-600" />
@@ -48,20 +64,19 @@ const Sidebar = ({ currentPage, setCurrentPage, extraTeacher }) => {
         </div>
       </div>
 
-      {/* Navigation */}
+      {/* ---------- NAVIGATION ---------- */}
       <nav className="flex-1 space-y-2">
         {navItems.map((item) => {
           const Icon = item.icon;
           const active = currentPage === item.id;
+
           return (
             <button
               key={item.id}
               onClick={() => setCurrentPage(item.id)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
-                active
-                  ? "bg-white text-purple-700"
-                  : "text-white hover:bg-white hover:bg-opacity-10"
-              }`}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+                ${active ? "bg-white text-purple-700" : "text-white hover:bg-white/10"}
+              `}
             >
               <Icon className="w-5 h-5" />
               <span className="font-semibold">{item.label}</span>
@@ -70,10 +85,11 @@ const Sidebar = ({ currentPage, setCurrentPage, extraTeacher }) => {
         })}
       </nav>
 
-      {/* Bottom Controls */}
+      {/* ---------- BOTTOM BUTTONS ---------- */}
       <div className="mt-4 space-y-2">
+
+        {/* Reload + Chat */}
         <div className="flex items-center gap-2">
-          {/* Reload Button */}
           <button
             onClick={() => window.location.reload()}
             className="flex-1 bg-white text-purple-700 py-2 rounded-xl font-semibold hover:shadow transition"
@@ -81,26 +97,25 @@ const Sidebar = ({ currentPage, setCurrentPage, extraTeacher }) => {
             Reload
           </button>
 
-          {/* Help Button */}
           <button
-            onClick={() => setShowChat(!showChat)} // ✅ Toggle chatbox
-            className="p-2 bg-white bg-opacity-10 rounded-xl hover:bg-white/20 transition"
+            onClick={() => setShowChat(!showChat)}
+            className="p-2 bg-white/10 rounded-xl hover:bg-white/20 transition"
           >
             <HelpCircle className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Logout Button */}
+        {/* Logout */}
         <button
           onClick={() => window.location.reload()}
-          className="flex items-center gap-3 px-4 py-3 text-white hover:bg-white hover:bg-opacity-10 rounded-xl transition-all"
+          className="flex items-center gap-3 px-4 py-3 text-white hover:bg-white/10 rounded-xl transition"
         >
           <LogOut className="w-5 h-5" />
           <span className="font-semibold">Logout</span>
         </button>
       </div>
 
-      {/* ✅ Chat Support Component */}
+      {/* ---------- CHAT SUPPORT ---------- */}
       <ChatSupport isOpen={showChat} onClose={() => setShowChat(false)} />
     </div>
   );
